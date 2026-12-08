@@ -19,7 +19,7 @@ Marketing site for **Rubytes**, _Where every byte shines_. Built with Next.js 16
 8. [Logo and images](#8-logo-and-images)
 9. [Deploying to Vercel](#9-deploying-to-vercel)
 10. [Connecting rubytes.in](#10-connecting-rubytesin)
-11. [Setting up email (Resend)](#11-setting-up-email-resend)
+11. [Contact form: Google Sheets and email](#11-contact-form-google-sheets-and-email)
 12. [Launch checklist: everything to replace](#12-launch-checklist-everything-to-replace)
 13. [Scripts and quality checks](#13-scripts-and-quality-checks)
 
@@ -43,23 +43,25 @@ cp .env.example .env.local     # then fill in the values (see below)
 pnpm dev
 ```
 
-The site works without any env vars. Only the contact form needs the Resend keys to actually send email.
+The site works without any env vars. Only the contact form needs settings: Google Sheets, Resend email, or both (see [section 11](#11-contact-form-google-sheets-and-email)).
 
 ---
 
 ## 2. Environment variables
 
-| Variable               | Required             | What it does                                                                                                  |
-| ---------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`       | For the contact form | API key from [resend.com](https://resend.com) → API Keys.                                                     |
-| `CONTACT_TO_EMAIL`     | For the contact form | Where enquiries are delivered, e.g. `rubytes.official@gmail.com`. Comma-separate for several addresses.       |
-| `CONTACT_FROM_EMAIL`   | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <noreply@rubytes.in>`. Not a Gmail address.             |
-| `NEXT_PUBLIC_SITE_URL` | Recommended          | Public URL without trailing slash, e.g. `https://rubytes.in`. Used for canonical URLs, sitemap and OG images. |
-| `NEXT_PUBLIC_GA_ID`    | Optional             | Google Analytics 4 measurement ID (`G-XXXXXXX`). GA only loads when this is set.                              |
+| Variable                   | Required             | What it does                                                                                                  |
+| -------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `GOOGLE_SHEET_WEBHOOK_URL` | For the contact form | Apps Script web app URL (ends in `/exec`). Each enquiry becomes a row in your Sheet.                          |
+| `GOOGLE_SHEET_SECRET`      | With the Sheet URL   | The same random phrase you set as `SECRET` in the Apps Script.                                                |
+| `RESEND_API_KEY`           | For the contact form | API key from [resend.com](https://resend.com) → API Keys.                                                     |
+| `CONTACT_TO_EMAIL`         | For the contact form | Where enquiries are delivered, e.g. `rubytes.official@gmail.com`. Comma-separate for several addresses.       |
+| `CONTACT_FROM_EMAIL`       | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <noreply@rubytes.in>`. Not a Gmail address.             |
+| `NEXT_PUBLIC_SITE_URL`     | Recommended          | Public URL without trailing slash, e.g. `https://rubytes.in`. Used for canonical URLs, sitemap and OG images. |
+| `NEXT_PUBLIC_GA_ID`        | Optional             | Google Analytics 4 measurement ID (`G-XXXXXXX`). GA only loads when this is set.                              |
 
 Secrets live only in `.env.local` (git-ignored) and in Vercel's environment settings. Never commit them.
 
-If the Resend variables are missing, the form shows a friendly "temporarily unavailable, please email or WhatsApp us" message instead of failing silently.
+The form works if either the Google Sheet or the Resend variables are set (both is best: a saved record plus an email alert and an auto-reply to the visitor). If neither is set, the form shows a friendly "temporarily unavailable, please email or WhatsApp us" message instead of failing silently.
 
 ---
 
@@ -72,7 +74,7 @@ app/                     Routes (App Router)
   work/                  /work (filterable) and /work/[slug] (case study)
   blog/                  /blog (tag filter) and /blog/[slug]
   about/ contact/ privacy/ terms/
-  api/contact/route.ts   Contact form handler (Zod + honeypot + rate limit + Resend)
+  api/contact/route.ts   Contact form handler (Zod + honeypot + rate limit + Google Sheet + Resend)
   opengraph-image.tsx    Branded social images (also per service, case study, post)
   sitemap.ts robots.ts not-found.tsx layout.tsx globals.css (brand tokens)
 components/
@@ -237,7 +239,30 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 
 ---
 
-## 11. Setting up email (Resend)
+## 11. Contact form: Google Sheets and email
+
+Enquiries are not stored by the website itself. They go to one or both of these:
+
+- **Google Sheet**: every enquiry is added as a row (date, name, email, phone, company, service, message, page).
+- **Email via Resend**: an alert to `CONTACT_TO_EMAIL` and an automatic "thanks" reply to the visitor.
+
+The visitor sees success if at least one of them works. Failures are logged in Vercel → Logs.
+
+### Saving enquiries to Google Sheets (about 5 minutes)
+
+1. Create a Google Sheet while signed in as the business account, e.g. "Rubytes enquiries".
+2. In the Sheet: **Extensions → Apps Script**. Delete the sample code and paste the whole of [`docs/google-sheet-apps-script.gs`](docs/google-sheet-apps-script.gs).
+3. In the pasted code, change `SECRET` to a long random phrase. Click **Save**.
+4. Click **Deploy → New deployment**. For type, choose **Web app**. Set **Execute as: Me** and **Who has access: Anyone**, then **Deploy**. Approve the permission prompt (Google may show "unverified app": choose _Advanced → Go to project_; it's your own script).
+5. Copy the **Web app URL** (ends in `/exec`).
+6. In Vercel → Project → Settings → Environment Variables, add `GOOGLE_SHEET_WEBHOOK_URL` (the URL) and `GOOGLE_SHEET_SECRET` (the same phrase). **Redeploy**.
+7. Send a test enquiry from the live site. An **Enquiries** tab with a header row appears in the Sheet.
+
+"Anyone" access is needed so the website can reach the script, but the script only accepts requests that carry your secret. Text that starts with `=`, `+`, `-` or `@` is saved as plain text, so nobody can inject spreadsheet formulas.
+
+If you later edit the script, use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
+
+### Setting up email (Resend)
 
 1. Create a [Resend](https://resend.com) account → _Domains_ → _Add domain_ → `rubytes.in` (region close to India, e.g. Mumbai if offered).
 2. Add the DNS records Resend shows (an `MX` and `TXT` for a `send` subdomain, plus a DKIM `TXT`) at your registrar, or in Vercel DNS. These don't interfere with your normal inbox.
@@ -281,6 +306,7 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 **Deployment**
 
 - [ ] Vercel env vars set (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`, optional `NEXT_PUBLIC_GA_ID`)
+- [ ] Google Sheet connected (section 11); a live form test adds a row
 - [ ] Resend domain verified; live form test sends both emails
 - [ ] Domain connected with HTTPS; `www` redirect chosen
 - [ ] Vercel Analytics enabled; if using GA4, add a cookie notice if your lawyer advises one

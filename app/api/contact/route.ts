@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/validation";
+import { contactSchema, type ContactInput } from "@/lib/validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { autoReplyEmail, enquiryEmail } from "@/lib/email-templates";
 
@@ -51,18 +51,71 @@ export async function POST(request: Request) {
   }
   const data = parsed.data;
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
-    console.error("[contact] Missing RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL");
+  const page = request.headers.get("referer") ?? "";
+  const sheetConfigured = Boolean(process.env.GOOGLE_SHEET_WEBHOOK_URL && process.env.GOOGLE_SHEET_SECRET);
+  const emailConfigured = Boolean(
+    process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL && process.env.CONTACT_FROM_EMAIL,
+  );
+  if (!sheetConfigured && !emailConfigured) {
+    console.error("[contact] No destination configured: set the Google Sheet and/or Resend env vars");
     return json(
       { ok: false, error: "Our form is temporarily unavailable. Please email or WhatsApp us." },
       503,
     );
   }
 
-  const resend = new Resend(apiKey);
+  // Save to the sheet and send the email at the same time. Success if at least one works.
+  const [saved, emailed] = await Promise.all([
+    sheetConfigured ? saveToSheet(data, page) : Promise.resolve(false),
+    emailConfigured ? sendEmails(data) : Promise.resolve(false),
+  ]);
+
+  if (!saved && !emailed) {
+    return json(
+      { ok: false, error: "We couldn't send your message. Please try again or email us directly." },
+      502,
+    );
+  }
+  return json({ ok: true });
+}
+
+/** Appends a row to the Google Sheet via its Apps Script web app (docs/google-sheet-apps-script.gs). */
+async function saveToSheet(data: ContactInput, page: string): Promise<boolean> {
+  try {
+    const res = await fetch(process.env.GOOGLE_SHEET_WEBHOOK_URL!, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        secret: process.env.GOOGLE_SHEET_SECRET,
+        name: data.name,
+        email: data.email,
+        phone: data.phone ?? "",
+        company: data.company ?? "",
+        service: data.service,
+        message: data.message,
+        page,
+      }),
+      redirect: "follow",
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    });
+    const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (!res.ok || !result.ok) {
+      console.error("[contact] Google Sheet error:", res.status, result.error ?? "unexpected response");
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("[contact] Google Sheet request failed:", err);
+    return false;
+  }
+}
+
+/** Sends the enquiry to the team and a best-effort auto-reply to the visitor. */
+async function sendEmails(data: ContactInput): Promise<boolean> {
+  const to = process.env.CONTACT_TO_EMAIL!;
+  const from = process.env.CONTACT_FROM_EMAIL!;
+  const resend = new Resend(process.env.RESEND_API_KEY);
   const enquiry = enquiryEmail(data);
   const { error } = await resend.emails.send({
     from,
@@ -75,10 +128,7 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("[contact] Resend error:", error);
-    return json(
-      { ok: false, error: "We couldn't send your message. Please try again or email us directly." },
-      502,
-    );
+    return false;
   }
 
   // Auto-reply is best-effort: the enquiry has already been delivered.
@@ -92,6 +142,5 @@ export async function POST(request: Request) {
     text: reply.text,
   });
   if (replyError) console.warn("[contact] Auto-reply failed:", replyError);
-
-  return json({ ok: true });
+  return true;
 }
