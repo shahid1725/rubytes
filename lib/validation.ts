@@ -17,7 +17,11 @@ const optionalText = (max: number) =>
 
 /** Shared by the contact form (client) and /api/contact (server). */
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(100, "That name looks a bit long"),
+  name: z
+    .string({ error: "Please enter your name" })
+    .trim()
+    .min(2, "Please enter your name")
+    .max(100, "That name looks a bit long"),
   email: z.email("Please enter a valid email address").max(200),
   phone: optionalText(30).refine(
     (v) => !v || /^\+?[\d\s()-]{7,20}$/.test(v),
@@ -27,7 +31,7 @@ export const contactSchema = z.object({
   service: z.enum(serviceOptions, { error: "Please choose a service" }),
   budget: z.enum(budgetOptions, { error: "Please choose a budget range" }),
   message: z
-    .string()
+    .string({ error: "Tell us a little about your project" })
     .trim()
     .min(10, "Tell us a little more (at least 10 characters)")
     .max(5000, "Please keep your message under 5,000 characters"),

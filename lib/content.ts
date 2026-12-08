@@ -8,6 +8,12 @@ import { readingTime } from "./reading-time";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
+/** Front-matter dates may be strings or YAML dates; normalise to "YYYY-MM-DD". */
+function isoDate(v: unknown) {
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  return String(v ?? "").slice(0, 10);
+}
+
 export type ImageRef = { src: string; alt: string; width?: number; height?: number };
 
 export interface WorkFrontmatter {
@@ -91,7 +97,8 @@ export const getAllPosts = cache((): PostEntry[] =>
   readCollection<PostFrontmatter>("blog")
     .map((p) => ({
       ...p,
-      date: String(p.date).slice(0, 10),
+      date: isoDate(p.date),
+      updated: p.updated ? isoDate(p.updated) : undefined,
       tags: p.tags ?? [],
       readingMinutes: readingTime(p.body),
     }))
@@ -102,4 +109,10 @@ export const getPost = cache((slug: string) => getAllPosts().find((p) => p.slug 
 
 export function getAllTags() {
   return [...new Set(getAllPosts().flatMap((p) => p.tags))].sort();
+}
+
+export function getLegalDoc(name: "privacy" | "terms") {
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, "legal", `${name}.mdx`), "utf8");
+  const { data, content } = matter(raw);
+  return { title: String(data.title), updated: isoDate(data.updated), body: content };
 }
