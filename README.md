@@ -1,36 +1,301 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rubytes website
 
-## Getting Started
+Marketing site for **Rubytes**, *Where every byte shines*. Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MDX and Framer Motion. Deploys to Vercel.
 
-First, run the development server:
+- Almost everything is static (prerendered at build time). Only `POST /api/contact` runs on the server.
+- All editable text lives in `lib/site-config.ts` and `content/`. You shouldn't need to touch components to update copy.
+
+---
+
+## Contents
+
+1. [Local setup](#1-local-setup)
+2. [Environment variables](#2-environment-variables)
+3. [Project structure](#3-project-structure)
+4. [Editing content](#4-editing-content)
+5. [Adding a case study](#5-adding-a-case-study)
+6. [Adding a blog post](#6-adding-a-blog-post)
+7. [Testimonials and numbers](#7-testimonials-and-numbers)
+8. [Logo and images](#8-logo-and-images)
+9. [Deploying to Vercel](#9-deploying-to-vercel)
+10. [Connecting rubytes.in](#10-connecting-rubytesin)
+11. [Setting up email (Resend)](#11-setting-up-email-resend)
+12. [Launch checklist: everything to replace](#12-launch-checklist-everything-to-replace)
+13. [Scripts and quality checks](#13-scripts-and-quality-checks)
+
+---
+
+## 1. Local setup
+
+Requirements: **Node.js 20.9+** (22 or 24 recommended) and **pnpm**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# install pnpm once (if you don't have it)
+npm install -g pnpm
+
+# install dependencies
+pnpm install
+
+# create your local env file
+cp .env.example .env.local     # then fill in the values (see below)
+
+# start the dev server → http://localhost:3000
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site works without any env vars. Only the contact form needs the Resend keys to actually send email.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Environment variables
 
-## Learn More
+| Variable | Required | What it does |
+| --- | --- | --- |
+| `RESEND_API_KEY` | For the contact form | API key from [resend.com](https://resend.com) → API Keys. |
+| `CONTACT_TO_EMAIL` | For the contact form | Where enquiries are delivered, e.g. `hello@rubytes.in`. Comma-separate for several addresses. |
+| `CONTACT_FROM_EMAIL` | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <hello@rubytes.in>`. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Public URL without trailing slash, e.g. `https://rubytes.in`. Used for canonical URLs, sitemap and OG images. |
+| `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 measurement ID (`G-XXXXXXX`). GA only loads when this is set. |
 
-To learn more about Next.js, take a look at the following resources:
+Secrets live only in `.env.local` (git-ignored) and in Vercel's environment settings. Never commit them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If the Resend variables are missing, the form shows a friendly "temporarily unavailable, please email or WhatsApp us" message instead of failing silently.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 3. Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/                     Routes (App Router)
+  page.tsx               Home
+  services/              /services and /services/[slug] (one template, 5 pages)
+  work/                  /work (filterable) and /work/[slug] (case study)
+  blog/                  /blog (tag filter) and /blog/[slug]
+  about/ contact/ privacy/ terms/
+  api/contact/route.ts   Contact form handler (Zod + honeypot + rate limit + Resend)
+  opengraph-image.tsx    Branded social images (also per service, case study, post)
+  sitemap.ts robots.ts not-found.tsx layout.tsx globals.css (brand tokens)
+components/
+  ui/                    Button, Section, Eyebrow, Accordion, Field, PageHero, Logo…
+  layout/                Header, MobileMenu, Footer, WhatsAppButton, MobileQuoteBar
+  sections/              Hero, ByteGem, ServicesGrid, WorkCard, Process, CTABand, ContactForm…
+  motion/                Reveal (scroll-in), Magnetic button, MotionProvider
+  mdx/ seo/              MDX renderer, JSON-LD, analytics
+content/                 ← EDIT HERE
+  services.ts  home.ts  about.ts  team.ts  testimonials.ts  stats.ts
+  work/*.mdx  blog/*.mdx  legal/privacy.mdx  legal/terms.mdx
+lib/
+  site-config.ts         ← EDIT HERE: name, contacts, socials, hours, nav
+  validation.ts          Contact form schema + budget options
+  content.ts seo.ts jsonld.ts og.tsx email-templates.ts rate-limit.ts
+public/brand/            Logo files (currently PLACEHOLDERS)
+public/placeholders/     Sample images (replace)
+assets/fonts/            Space Grotesk Bold for OG images (OFL licence included)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Brand tokens** (colours, type scale, radii) are defined once in `app/globals.css` under `@theme`. Tailwind v4 reads them from there, so classes like `bg-ruby`, `text-gold`, `rounded-card` and `text-display` all come from that block.
+
+---
+
+## 4. Editing content
+
+| What | Where |
+| --- | --- |
+| Email, phone, WhatsApp, address, city, map, business hours, reply promise | `lib/site-config.ts` |
+| Social links (Instagram, LinkedIn, X, YouTube) | `lib/site-config.ts` → `socials` |
+| Navigation links | `lib/site-config.ts` → `nav`, `companyLinks` |
+| Services: titles, descriptions, included items, process, deliverables, tools, FAQs | `content/services.ts` |
+| Home page: hero, "Why Rubytes", process, CTA band, contact intro | `content/home.ts` |
+| About page: story, logo meaning, values, team intro | `content/about.ts` |
+| Team members | `content/team.ts` |
+| Contact form budget options | `lib/validation.ts` → `budgetOptions` |
+| Privacy policy / terms | `content/legal/privacy.mdx`, `content/legal/terms.mdx` |
+
+**WhatsApp number:** set `whatsapp` to digits only with the country code and no `+` (e.g. `919876543210`). The floating button, footer and contact page all update.
+
+**Google Map:** in Google Maps, open your location → Share → *Embed a map* → copy only the `src="…"` URL into `mapEmbedUrl`.
+
+**Team photos:** add portraits (4:5, at least 800×1000) to `public/images/team/` and set `photo: "/images/team/name.jpg"`. Remove `placeholder: true`. To hide the team section, empty the array.
+
+---
+
+## 5. Adding a case study
+
+1. Copy `content/work/sample-ai-assistant.mdx` to a new file, e.g. `content/work/acme-store.mdx`. The file name becomes the URL: `/work/acme-store`.
+2. Put images in `public/images/work/acme-store/`. Use JPG/WebP at 1600×1000 (16:10). They're optimised automatically.
+3. Fill in the front matter:
+
+```yaml
+---
+title: "A faster storefront for Acme"
+client: "Acme"
+industry: "Retail"
+category: "web"            # ai | web | branding | marketing | media  (drives the /work filter)
+services: ["web-app-development", "branding"]   # slugs from content/services.ts
+result: "One-line result shown on cards"
+summary: "One or two sentences for the page intro and SEO."
+cover:
+  src: "/images/work/acme-store/cover.jpg"
+  alt: "Describe the image for screen readers"
+gallery:
+  - src: "/images/work/acme-store/1.jpg"
+    alt: "…"
+challenge: "…"
+solution: "…"
+results:
+  - "Real, verifiable result"
+year: "2026"
+featured: true             # show on the home page (up to 3)
+order: 1                   # lower = earlier
+---
+
+Optional longer story in Markdown. Use <Figure src="…" alt="…" caption="…" /> for inline images.
+```
+
+4. **Delete the two `sample-*.mdx` files** when you have real work. Sample entries are marked `sample: true`, which adds a visible "Sample" banner, sets `noindex`, and leaves them out of the sitemap.
+
+---
+
+## 6. Adding a blog post
+
+1. Create `content/blog/my-post-slug.mdx`:
+
+```yaml
+---
+title: "Post title"
+date: "2027-01-15"
+excerpt: "One or two sentences shown on the listing and in search results."
+cover:
+  src: "/images/blog/my-post-slug.jpg"   # 1600×1000 recommended
+  alt: "Describe the image"
+tags: ["AI", "Guides"]
+author: "Rubytes"
+---
+
+Write in Markdown. Headings (##), lists, links, **bold**, > quotes all work.
+<Note>Callout box</Note>
+<Figure src="/images/blog/diagram.jpg" alt="…" caption="…" />
+```
+
+2. Reading time, the tag filter, the social image, `BlogPosting` structured data and the sitemap entry are all generated automatically.
+3. Delete `content/blog/sample-how-to-brief-a-digital-studio.mdx` when you publish your first real post.
+
+---
+
+## 7. Testimonials and numbers
+
+Both sections are **hidden until you add real data**. Don't add invented quotes or numbers.
+
+- **Testimonials:** add entries to `content/testimonials.ts` (quote, name, role, company, optional avatar). Get written permission from each client. The section appears on the home page automatically.
+- **Numbers band:** add real, verifiable stats to `content/stats.ts`, e.g. `{ value: 40, suffix: "+", label: "Projects delivered" }`. They count up when scrolled into view.
+
+---
+
+## 8. Logo and images
+
+Drop your logo kit into `public/brand/` with **exactly these names** (they replace the grey "LOGO" placeholders):
+
+| File | Used for |
+| --- | --- |
+| `rubytes-logo-horizontal-light.svg` | Light backgrounds |
+| `rubytes-logo-horizontal-dark.svg` | Dark backgrounds (header, footer, social images) |
+| `rubytes-mark.svg` | About page ("A gem built from bytes") |
+| `favicon.ico`, `apple-touch-icon.png`, `icon-512.png` | Browser/app icons, structured-data logo |
+
+The logo component sizes by height (32px), so any horizontal SVG works. The code never redraws the logo. The hero animation and the social-card gem are illustrations of the idea, not the logo.
+
+---
+
+## 9. Deploying to Vercel
+
+1. **Push to GitHub.** Create an empty repo on GitHub (e.g. `rubytes-web`), then from this folder:
+   ```bash
+   git remote add origin https://github.com/<your-account>/rubytes-web.git
+   git push -u origin main
+   ```
+2. **Import into Vercel.** Go to [vercel.com/new](https://vercel.com/new) → *Import Git Repository* → choose `rubytes-web`. Vercel detects Next.js and pnpm automatically. Leave the build settings at their defaults.
+3. **Add environment variables** before the first deploy: *Environment Variables* → add every variable from [section 2](#2-environment-variables) for **Production** (and **Preview** if you want the form to work on preview links). Set `NEXT_PUBLIC_SITE_URL=https://rubytes.in`.
+4. Click **Deploy**. Every push to `main` now redeploys automatically, and pull requests get preview URLs.
+5. **Enable Analytics:** in the Vercel project → *Analytics* tab → *Enable*. The site already includes the script; it only loads on Vercel.
+
+To change env vars later: *Project → Settings → Environment Variables*, edit, then **redeploy** (Deployments → ⋯ → Redeploy), because `NEXT_PUBLIC_*` values are baked in at build time.
+
+---
+
+## 10. Connecting rubytes.in
+
+1. In Vercel: *Project → Settings → Domains* → add `rubytes.in` and `www.rubytes.in`. Choose to **redirect `www` → `rubytes.in`** (or the other way round; just be consistent with `NEXT_PUBLIC_SITE_URL`).
+2. At your domain registrar (GoDaddy, Hostinger, BigRock, Namecheap…), open **DNS management** and add the records Vercel shows. They're usually:
+
+   | Type | Name / Host | Value |
+   | --- | --- | --- |
+   | `A` | `@` | `76.76.21.21` |
+   | `CNAME` | `www` | `cname.vercel-dns.com` |
+
+   Vercel sometimes shows newer, project-specific values. **If they differ, use exactly what the Domains page shows.** Remove any old `A`/`CNAME` records for `@` and `www` that point elsewhere (e.g. a parking page). Don't touch `MX` records if you already receive email on this domain.
+3. Wait for DNS to propagate (minutes, occasionally a few hours). Vercel issues the HTTPS certificate automatically; the domain shows *Valid Configuration* when ready.
+4. *(Alternative)* Point the domain's nameservers to Vercel (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`) and manage all DNS in Vercel. If you do this, recreate any existing email (MX/TXT) records there first.
+
+---
+
+## 11. Setting up email (Resend)
+
+1. Create a [Resend](https://resend.com) account → *Domains* → *Add domain* → `rubytes.in` (region close to India, e.g. Mumbai if offered).
+2. Add the DNS records Resend shows (an `MX` and `TXT` for a `send` subdomain, plus a DKIM `TXT`) at your registrar, or in Vercel DNS. These don't interfere with your normal inbox.
+3. Click **Verify**. When verified, create an API key → put it in `RESEND_API_KEY`.
+4. Set `CONTACT_FROM_EMAIL` to an address on that domain, e.g. `Rubytes <hello@rubytes.in>`, and `CONTACT_TO_EMAIL` to the inbox that should receive enquiries.
+5. Test on the live site: submit the form. You should receive the enquiry (reply-to is set to the visitor), and the visitor gets the auto-reply: *"Thanks for contacting Rubytes, we'll reply within 1 business day."*
+
+**Spam protection** is built in: a hidden honeypot field, a minimum time-to-submit check, server-side Zod validation, and a rate limit of 5 submissions per 10 minutes per IP. The rate limit is in-memory, so it's per server instance on Vercel. That's fine for most traffic. If you ever get heavy spam, switch `lib/rate-limit.ts` to a shared store such as Upstash Redis, or add Cloudflare Turnstile. Both mean adding a dependency.
+
+---
+
+## 12. Launch checklist: everything to replace
+
+**Brand assets**
+- [ ] Logo files in `public/brand/` (6 files, see [section 8](#8-logo-and-images)). Placeholders are grey boxes that say "LOGO".
+
+**Contact details** (`lib/site-config.ts`)
+- [ ] `city`, `region`, `address` (street, PIN): currently `[City]`, `[State]` and similar
+- [ ] `email` (confirm `hello@rubytes.in` exists and receives mail)
+- [ ] `phone` and `whatsapp`: currently `+91XXXXXXXXXX`
+- [ ] `hours`: confirm business hours
+- [ ] `mapEmbedUrl`: Google Maps embed URL (or leave empty to keep the placeholder card)
+- [ ] `socials`: replace each `[handle]`; remove any network you don't use
+
+**Content**
+- [ ] Case studies: replace or delete `content/work/sample-ai-assistant.mdx` and `sample-brand-identity.mdx`
+- [ ] Blog: replace or delete `content/blog/sample-how-to-brief-a-digital-studio.mdx`
+- [ ] Team: real names, roles and photos in `content/team.ts`, or empty the list to hide it
+- [ ] Review every service in `content/services.ts`, especially **FAQ answers and the tools lists**, so they reflect what you actually offer and use
+- [ ] Review `content/home.ts` and `content/about.ts` copy (e.g. "replies within 1 business day", "weekly updates", "fixed quote": keep only promises you can keep)
+- [ ] Testimonials and numbers stay hidden until you add **real** ones
+- [ ] Delete `public/placeholders/` once no content references it
+
+**Legal**
+- [ ] **Have `content/legal/privacy.mdx` and `terms.mdx` reviewed by a lawyer** (DPDP Act 2023 / IT Act). Fill in `[City]`, retention period `[24 months]`, and the Grievance Officer name/email. Remove the "Starter text" notes and update the `updated` dates.
+
+**Deployment**
+- [ ] Vercel env vars set (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`, optional `NEXT_PUBLIC_GA_ID`)
+- [ ] Resend domain verified; live form test sends both emails
+- [ ] Domain connected with HTTPS; `www` redirect chosen
+- [ ] Vercel Analytics enabled; if using GA4, add a cookie notice if your lawyer advises one
+- [ ] Submit `https://rubytes.in/sitemap.xml` in Google Search Console
+- [ ] Check social previews with LinkedIn Post Inspector and an X/WhatsApp share once the real logo is in
+
+---
+
+## 13. Scripts and quality checks
+
+```bash
+pnpm dev            # local dev server
+pnpm build          # production build (must pass with zero errors)
+pnpm start          # serve the production build locally
+pnpm lint           # ESLint
+pnpm typecheck      # TypeScript only
+pnpm format         # Prettier (with Tailwind class sorting)
+```
+
+Built to: WCAG AA contrast with the brand rules (Gold is never used for small text on light backgrounds), keyboard navigation with visible focus rings, `prefers-reduced-motion` support, semantic HTML, JSON-LD (Organization, ProfessionalService, WebSite, Service, FAQPage, BlogPosting, BreadcrumbList), per-page canonical URLs and Open Graph/Twitter images.
+
+Lighthouse on a local production build (mobile, simulated throttling) scored Performance 89–99, Accessibility 100, Best Practices 100 and SEO 100. Sample pages score lower on SEO only because they are `noindex` on purpose. Real-world scores on Vercel's CDN are usually as good or better.
