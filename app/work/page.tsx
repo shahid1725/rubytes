@@ -11,7 +11,7 @@ import { toCard } from "@/lib/work";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Case studies from Rubytes: AI solutions, websites and apps, brand identities, marketing campaigns and media production.",
+    "Projects and studio concepts from Rubytes across AI, websites and apps, branding, marketing and media production.",
   path: "/work",
 });
 
@@ -32,7 +32,7 @@ export default function WorkPage() {
             </span>
           </>
         }
-        lead="A selection of projects across AI, web & apps, branding, marketing and media."
+        lead="Our own projects and studio concepts across AI, web & apps, branding and media. Concepts are clearly marked."
       />
       <Section tone="light" aria-label="Case studies" className="pt-12 sm:pt-16 lg:pt-20">
         <WorkGrid items={items} filters={workCategories.map((c) => ({ key: c.key, label: c.label }))} />

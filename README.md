@@ -91,7 +91,8 @@ lib/
   validation.ts          Contact form schema + service options
   content.ts seo.ts jsonld.ts og.tsx email-templates.ts rate-limit.ts
 public/brand/            Official logo files and icons
-public/placeholders/     Sample images (replace)
+public/placeholders/     Sample images (blog, team)
+public/work/             Case-study images
 assets/fonts/            Space Grotesk Bold for OG images (OFL licence included)
 ```
 
@@ -122,8 +123,8 @@ assets/fonts/            Space Grotesk Bold for OG images (OFL licence included)
 
 ## 5. Adding a case study
 
-1. Copy `content/work/sample-ai-assistant.mdx` to a new file, e.g. `content/work/acme-store.mdx`. The file name becomes the URL: `/work/acme-store`.
-2. Put images in `public/images/work/acme-store/`. Use JPG/WebP at 1600×1000 (16:10). They're optimised automatically.
+1. Copy `content/work/rubytes-website.mdx` to a new file, e.g. `content/work/acme-store.mdx`. The file name becomes the URL: `/work/acme-store`.
+2. Put images in `public/work/acme-store/`. Use JPG/WebP at 1600×1000 (16:10). They're optimised automatically.
 3. Fill in the front matter:
 
 ```yaml
@@ -136,10 +137,10 @@ services: ["web-app-development", "branding"] # slugs from content/services.ts
 result: "One-line result shown on cards"
 summary: "One or two sentences for the page intro and SEO."
 cover:
-  src: "/images/work/acme-store/cover.jpg"
+  src: "/work/acme-store/cover.webp"
   alt: "Describe the image for screen readers"
 gallery:
-  - src: "/images/work/acme-store/1.jpg"
+  - src: "/work/acme-store/1.webp"
     alt: "…"
 challenge: "…"
 solution: "…"
@@ -152,7 +153,8 @@ order: 1 # lower = earlier
 Optional longer story in Markdown. Use <Figure src="…" alt="…" caption="…" /> for inline images.
 ```
 
-4. **Delete the two `sample-*.mdx` files** when you have real work. Sample entries are marked `sample: true`, which adds a visible "Sample" banner, sets `noindex`, and leaves them out of the sitemap.
+4. Current work: two real in-house projects (`rubytes-website`, `rubytes-brand-identity`) and two studio concepts (`chantha-ai-shopping-assistant`, `calicut-by-night`). Concepts have `concept: true`, which adds a "Concept" tag on cards and uses "The problem / Our concept / Highlights" headings. Never present a concept as client work. As real client projects arrive, add them with `featured: true` and a low `order`, and retire concepts (delete the file and its `public/work/<slug>/` folder).
+5. `sample: true` is still supported for drafts: it adds a visible "Sample" banner, sets `noindex`, and leaves the page out of the sitemap.
 
 ---
 
@@ -291,7 +293,7 @@ If you later edit the script, use **Deploy → Manage deployments → Edit → V
 
 **Content**
 
-- [ ] Case studies: replace or delete `content/work/sample-ai-assistant.mdx` and `sample-brand-identity.mdx`
+- [ ] Case studies: swap concept projects for real client work as it comes in ([section 5](#5-adding-a-case-study))
 - [ ] Blog: replace or delete `content/blog/sample-how-to-brief-a-digital-studio.mdx`
 - [ ] Team: real names, roles and photos in `content/team.ts`, or empty the list to hide it
 - [ ] Review every service in `content/services.ts`, especially **FAQ answers and the tools lists**, so they reflect what you actually offer and use

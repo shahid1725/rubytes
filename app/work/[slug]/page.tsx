@@ -60,7 +60,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         ])}
       />
       <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: work.client }]}
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Work", href: "/work" },
+          { label: work.title.split(":")[0] },
+        ]}
         eyebrow={categoryLabel(work.category)}
         title={work.title}
         lead={work.summary}
@@ -114,7 +118,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
             <Eyebrow tone="light" index="01">
-              Challenge
+              {work.concept ? "The problem" : "Challenge"}
             </Eyebrow>
             <p className="mt-5 font-display text-[1.5rem]/[1.35] font-medium tracking-tightish text-onyx">
               {work.challenge}
@@ -122,7 +126,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-6">
             <Eyebrow tone="light" index="02">
-              Solution
+              {work.concept ? "Our concept" : "Solution"}
             </Eyebrow>
             <p className="mt-5 text-lg/8 text-stone">{work.solution}</p>
           </Reveal>
@@ -130,7 +134,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
         {work.results.length > 0 && (
           <Reveal className="mt-20 rounded-card bg-onyx p-8 text-ivory sm:p-12">
-            <Eyebrow index="03">Results</Eyebrow>
+            <Eyebrow index="03">{work.concept ? "Highlights" : "Results"}</Eyebrow>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {work.results.map((r, i) => (
                 <li

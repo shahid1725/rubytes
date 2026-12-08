@@ -14,6 +14,7 @@ export type WorkCardData = {
   result: string;
   cover: { src: string; alt: string };
   sample?: boolean;
+  concept?: boolean;
 };
 
 /**
@@ -68,9 +69,9 @@ export function WorkCard({
         >
           View case study <ArrowUpRight className="size-4" />
         </span>
-        {work.sample && (
-          <span className="absolute top-4 left-4 rounded-chip bg-onyx/80 px-2 py-1 font-mono text-[0.6875rem] tracking-[0.12em] text-gold uppercase">
-            Sample
+        {(work.sample || work.concept) && (
+          <span className="absolute top-4 left-4 rounded-chip bg-onyx/80 px-2 py-1 font-mono text-[0.6875rem] tracking-[0.12em] text-gold uppercase backdrop-blur-sm">
+            {work.sample ? "Sample" : "Concept"}
           </span>
         )}
       </div>

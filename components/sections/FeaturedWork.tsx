@@ -27,7 +27,7 @@ export function FeaturedWork({ index = "02" }: { index?: string }) {
         </Reveal>
         <Reveal delay={0.08}>
           <Button href="/work" variant="secondary" arrow>
-            All case studies
+            All work
           </Button>
         </Reveal>
       </div>

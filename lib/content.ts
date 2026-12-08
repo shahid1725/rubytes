@@ -36,6 +36,8 @@ export interface WorkFrontmatter {
   order?: number;
   /** Marks placeholder content. Remove (or set false) for real case studies. */
   sample?: boolean;
+  /** Self-initiated concept (no client). Shows a "Concept" tag and concept wording. */
+  concept?: boolean;
 }
 
 export interface WorkEntry extends WorkFrontmatter {
