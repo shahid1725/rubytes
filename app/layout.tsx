@@ -5,6 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Analytics } from "@/components/seo/Analytics";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationJsonLd } from "@/lib/jsonld";
 import { services } from "@/content/services";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -67,6 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <WhatsAppButton />
           <MobileQuoteBar />
         </MotionProvider>
+        <JsonLd data={organizationJsonLd()} />
+        <Analytics />
       </body>
     </html>
   );

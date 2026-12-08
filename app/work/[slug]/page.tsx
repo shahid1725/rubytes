@@ -14,6 +14,8 @@ import { CTABand } from "@/components/sections/CTABand";
 import { getService } from "@/content/services";
 import { getAllWork, getWork } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { categoryLabel } from "@/lib/work";
 
 export function generateStaticParams() {
@@ -50,6 +52,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+          { name: work.title, path: `/work/${work.slug}` },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: work.client }]}
         eyebrow={categoryLabel(work.category)}

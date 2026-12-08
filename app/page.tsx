@@ -7,7 +7,10 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { NumbersBand } from "@/components/sections/NumbersBand";
 import { CTABand } from "@/components/sections/CTABand";
 import { ContactSection } from "@/components/sections/ContactSection";
+import type { Metadata } from "next";
 import { stats } from "@/content/stats";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (

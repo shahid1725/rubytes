@@ -36,12 +36,22 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type,
+      // Default card; routes with their own opengraph-image file override this.
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${siteConfig.name}: ${siteConfig.tagline}`,
+        },
+      ],
       ...(type === "article" ? { publishedTime, modifiedTime, tags } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description,
+      images: ["/twitter-image"],
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
   };
