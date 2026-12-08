@@ -1,0 +1,57 @@
+---
+title: "Follow Cash: know where every rupee goes"
+client: "Rubytes (own product)"
+industry: "Personal finance"
+category: "web"
+services: ["web-app-development"]
+result: "A money tracker that installs like an app and works through patchy connections."
+summary: "Follow Cash is our personal money manager: accounts, transactions, monthly budgets and a clear dashboard, built as an installable web app for phones and desktops."
+cover:
+  src: "/work/follow-cash/dashboard.webp"
+  alt: "Follow Cash dashboard with total balance, income, expenses, net cash flow, a daily income versus expense chart and monthly budget progress (sample data)"
+gallery:
+  - src: "/work/follow-cash/mobile.webp"
+    alt: "Follow Cash on three phones: the overview, transactions and budgets screens (sample data)"
+  - src: "/work/follow-cash/budgets.webp"
+    alt: "Follow Cash budgets screen with an overall monthly budget and category budgets for entertainment, food and dining, groceries and transport (sample data)"
+  - src: "/work/follow-cash/transactions.webp"
+    alt: "Follow Cash transactions list with search and filters by type, account, category and date (sample data)"
+challenge: "Most people can tell you their salary but not where it went. Expense apps are either too basic to be useful or so detailed that people stop using them after a week. We wanted a money tracker that's quick to use every day and makes the monthly picture obvious."
+solution: "Follow Cash keeps daily use to a few taps: add a transaction, pick the account and category, done. The dashboard does the thinking, with income, expenses, net cash flow, spending by category and budget progress for any month. Budgets work for the whole month or per category, with clear warnings before spending gets away. It's a Progressive Web App, so it installs on a phone like a native app."
+results:
+  - "Installs on phones like an app and opens even when offline"
+  - "Monthly and per-category budgets with progress at a glance"
+  - "Reports export to CSV or JSON in one tap"
+year: "2026"
+url: "https://followcash-ai.vercel.app"
+urlLabel: "Try Follow Cash"
+featured: true
+order: 2
+---
+
+## Built for everyday use
+
+Tracking money only works if it's effortless, so everything starts from one action: **add a transaction**. It's one tap from every screen, on desktop and on phones, where navigation sits at the bottom of the screen within easy reach of a thumb.
+
+- **Accounts:** savings, cash, UPI wallet or anything else, with balances worked out from the transactions recorded against them.
+- **Categories:** income and expense categories that match how you actually spend, from rent to biryani nights.
+- **Transactions:** search and filter by type, account, category or date, and edit or delete in place.
+- **Budgets:** one overall monthly limit plus focused limits for the categories that tend to run away.
+
+## A dashboard that answers "where did it go?"
+
+The overview shows total balance, income, expenses and net cash flow for the selected month, a day-by-day income-versus-expense chart, spending by category, budget progress and recent activity. Switching months instantly recalculates everything, and the whole picture can be exported as CSV or JSON.
+
+## Works like an app, even on a weak signal
+
+Follow Cash is a Progressive Web App. It can be added to the home screen and opens like any other app. The app itself is cached on the device, so it still loads without a connection. To keep your figures accurate, changes are paused while offline with a clear message, and work again as soon as the connection is back. Financial data is never stored in the offline cache.
+
+## Under the hood
+
+- React and TypeScript front end, checked by strict type validation and automated tests (Vitest, React Testing Library and Playwright).
+- A Django REST Framework API behind secure, token-based sign-in. Sessions refresh quietly in the background, and tokens never appear in web addresses or logs.
+
+<Note>
+  Follow Cash is live: [try it](https://followcash-ai.vercel.app) with your own account. The screenshots on
+  this page use sample data from a demo account.
+</Note>

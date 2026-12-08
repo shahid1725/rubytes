@@ -40,6 +40,10 @@ export interface WorkFrontmatter {
   concept?: boolean;
   /** Work in progress, e.g. "In development". Shows as a tag and uses progress wording. */
   stage?: string;
+  /** Optional live link, e.g. the product itself. Shows a "Visit" button on the case study. */
+  url?: string;
+  /** Label for the live-link button. Defaults to "Visit the live site". */
+  urlLabel?: string;
 }
 
 export interface WorkEntry extends WorkFrontmatter {

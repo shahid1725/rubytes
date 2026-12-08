@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageHero } from "@/components/ui/PageHero";
@@ -99,6 +100,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </dd>
           </div>
         </dl>
+        {work.url && (
+          <div className="mt-8">
+            <Button href={work.url} variant="secondary" arrow>
+              {work.urlLabel ?? "Visit the live site"}
+            </Button>
+          </div>
+        )}
       </PageHero>
 
       <div className="bg-ivory">
