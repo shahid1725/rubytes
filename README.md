@@ -52,8 +52,8 @@ The site works without any env vars. Only the contact form needs the Resend keys
 | Variable               | Required             | What it does                                                                                                  |
 | ---------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `RESEND_API_KEY`       | For the contact form | API key from [resend.com](https://resend.com) → API Keys.                                                     |
-| `CONTACT_TO_EMAIL`     | For the contact form | Where enquiries are delivered, e.g. `hello@rubytes.in`. Comma-separate for several addresses.                 |
-| `CONTACT_FROM_EMAIL`   | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <hello@rubytes.in>`.                                    |
+| `CONTACT_TO_EMAIL`     | For the contact form | Where enquiries are delivered, e.g. `rubytes.official@gmail.com`. Comma-separate for several addresses.       |
+| `CONTACT_FROM_EMAIL`   | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <noreply@rubytes.in>`. Not a Gmail address.             |
 | `NEXT_PUBLIC_SITE_URL` | Recommended          | Public URL without trailing slash, e.g. `https://rubytes.in`. Used for canonical URLs, sitemap and OG images. |
 | `NEXT_PUBLIC_GA_ID`    | Optional             | Google Analytics 4 measurement ID (`G-XXXXXXX`). GA only loads when this is set.                              |
 
@@ -86,7 +86,7 @@ content/                 ← EDIT HERE
   work/*.mdx  blog/*.mdx  legal/privacy.mdx  legal/terms.mdx
 lib/
   site-config.ts         ← EDIT HERE: name, contacts, socials, hours, nav
-  validation.ts          Contact form schema + budget options
+  validation.ts          Contact form schema + service options
   content.ts seo.ts jsonld.ts og.tsx email-templates.ts rate-limit.ts
 public/brand/            Official logo files and icons
 public/placeholders/     Sample images (replace)
@@ -108,7 +108,6 @@ assets/fonts/            Space Grotesk Bold for OG images (OFL licence included)
 | Home page: hero, "Why Rubytes", process, CTA band, contact intro                   | `content/home.ts`                                      |
 | About page: story, logo meaning, values, team intro                                | `content/about.ts`                                     |
 | Team members                                                                       | `content/team.ts`                                      |
-| Contact form budget options                                                        | `lib/validation.ts` → `budgetOptions`                  |
 | Privacy policy / terms                                                             | `content/legal/privacy.mdx`, `content/legal/terms.mdx` |
 
 **WhatsApp number:** set `whatsapp` to digits only with the country code and no `+` (e.g. `919876543210`). The floating button, footer and contact page all update.
@@ -243,7 +242,7 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 1. Create a [Resend](https://resend.com) account → _Domains_ → _Add domain_ → `rubytes.in` (region close to India, e.g. Mumbai if offered).
 2. Add the DNS records Resend shows (an `MX` and `TXT` for a `send` subdomain, plus a DKIM `TXT`) at your registrar, or in Vercel DNS. These don't interfere with your normal inbox.
 3. Click **Verify**. When verified, create an API key → put it in `RESEND_API_KEY`.
-4. Set `CONTACT_FROM_EMAIL` to an address on that domain, e.g. `Rubytes <hello@rubytes.in>`, and `CONTACT_TO_EMAIL` to the inbox that should receive enquiries.
+4. Set `CONTACT_FROM_EMAIL` to an address on that domain, e.g. `Rubytes <noreply@rubytes.in>` (no mailbox needed), and `CONTACT_TO_EMAIL` to the inbox that should receive enquiries.
 5. Test on the live site: submit the form. You should receive the enquiry (reply-to is set to the visitor), and the visitor gets the auto-reply: _"Thanks for contacting Rubytes, we'll reply within 1 business day."_
 
 **Spam protection** is built in: a hidden honeypot field, a minimum time-to-submit check, server-side Zod validation, and a rate limit of 5 submissions per 10 minutes per IP. The rate limit is in-memory, so it's per server instance on Vercel. That's fine for most traffic. If you ever get heavy spam, switch `lib/rate-limit.ts` to a shared store such as Upstash Redis, or add Cloudflare Turnstile. Both mean adding a dependency.
@@ -258,11 +257,11 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 
 **Contact details** (`lib/site-config.ts`)
 
-- [ ] `city`, `region`, `address` (street, PIN): currently `[City]`, `[State]` and similar
-- [ ] `email` (confirm `hello@rubytes.in` exists and receives mail)
-- [ ] `phone` and `whatsapp`: currently `+91XXXXXXXXXX`
-- [ ] `hours`: confirm business hours
-- [ ] `mapEmbedUrl`: Google Maps embed URL (or leave empty to keep the placeholder card)
+- [x] `city`, `region`, `address`: Hilite Business Park, Calicut, Kerala (add `postalCode` if you want it shown)
+- [x] `email`: rubytes.official@gmail.com
+- [x] `phone` and `whatsapp`: +91 9995591725
+- [x] `hours`: open 24 hours, every day
+- [x] `mapEmbedUrl`: Google Maps search for Hilite Business Park, Calicut. For an exact pin, use Share → _Embed a map_ on your Google Business listing.
 - [ ] `socials`: replace each `[handle]`; remove any network you don't use
 
 **Content**
@@ -277,7 +276,7 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 
 **Legal**
 
-- [ ] **Have `content/legal/privacy.mdx` and `terms.mdx` reviewed by a lawyer** (DPDP Act 2023 / IT Act). Fill in `[City]`, retention period `[24 months]`, and the Grievance Officer name/email. Remove the "Starter text" notes and update the `updated` dates.
+- [ ] **Have `content/legal/privacy.mdx` and `terms.mdx` reviewed by a lawyer** (DPDP Act 2023 / IT Act). Fill in the retention period `[24 months]`, and the Grievance Officer name/email. Remove the "Starter text" notes and update the `updated` dates.
 
 **Deployment**
 

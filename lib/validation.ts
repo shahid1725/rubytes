@@ -1,9 +1,6 @@
 import { z } from "zod";
 import { services } from "@/content/services";
 
-/** Budget options shown in the contact form. Edit labels here. */
-export const budgetOptions = ["Under ₹50k", "₹50k–2L", "₹2L–5L", "₹5L+", "Not sure"] as const;
-
 /** Service options shown in the contact form (from content/services.ts). */
 const [firstTitle, ...otherTitles] = services.map((s) => s.title);
 export const serviceOptions: [string, ...string[]] = [
@@ -29,7 +26,6 @@ export const contactSchema = z.object({
   ),
   company: optionalText(120),
   service: z.enum(serviceOptions, { error: "Please choose a service" }),
-  budget: z.enum(budgetOptions, { error: "Please choose a budget range" }),
   message: z
     .string({ error: "Tell us a little about your project" })
     .trim()

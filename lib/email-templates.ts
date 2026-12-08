@@ -25,7 +25,6 @@ export function enquiryEmail(d: ContactInput) {
     ["Phone", d.phone],
     ["Company", d.company],
     ["Service", d.service],
-    ["Budget", d.budget],
   ];
   const table = rows
     .filter(([, v]) => v)
@@ -64,7 +63,7 @@ export function autoReplyEmail(d: ContactInput) {
 <h1 style="margin:0 0 16px;font-size:24px;letter-spacing:-0.02em">Thanks, ${esc(first)}.</h1>
 <p style="margin:0 0 12px;font-size:15px;line-height:24px">Thanks for contacting Rubytes, we'll reply within 1 business day.</p>
 <p style="margin:0 0 12px;font-size:15px;line-height:24px">Here's a copy of what you sent us:</p>
-<div style="padding:16px;border-radius:14px;background:#FAF6F2;font-size:14px;line-height:22px;white-space:pre-wrap;color:#6B6168"><strong style="color:#120E12">${esc(d.service)} · ${esc(d.budget)}</strong>\n${esc(d.message)}</div>
+<div style="padding:16px;border-radius:14px;background:#FAF6F2;font-size:14px;line-height:22px;white-space:pre-wrap;color:#6B6168"><strong style="color:#120E12">${esc(d.service)}</strong>\n${esc(d.message)}</div>
 <p style="margin:20px 0 0;font-size:15px;line-height:24px">Need us sooner? Message us on <a href="https://wa.me/${siteConfig.whatsapp}" style="color:#B0123B">WhatsApp</a>.</p>
 <p style="margin:20px 0 0;font-size:15px">The Rubytes team</p>`);
 

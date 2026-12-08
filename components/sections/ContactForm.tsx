@@ -7,7 +7,7 @@ import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/Field";
 import { ByteLoader } from "@/components/ui/Sparkle";
 import { buttonClasses } from "@/components/ui/Button";
-import { budgetOptions, contactSchema, serviceOptions, type ContactField } from "@/lib/validation";
+import { contactSchema, serviceOptions, type ContactField } from "@/lib/validation";
 import { siteConfig, whatsappHref } from "@/lib/site-config";
 import { cn } from "@/lib/cn";
 
@@ -17,7 +17,6 @@ type Values = {
   phone: string;
   company: string;
   service: string;
-  budget: string;
   message: string;
   consent: boolean;
   website: string;
@@ -29,7 +28,6 @@ const initial: Values = {
   phone: "",
   company: "",
   service: "",
-  budget: "",
   message: "",
   consent: false,
   website: "",
@@ -38,16 +36,7 @@ const initial: Values = {
 type Errors = Partial<Record<ContactField, string>>;
 type Status = "idle" | "submitting" | "success" | "error";
 
-const fieldOrder: ContactField[] = [
-  "name",
-  "email",
-  "phone",
-  "company",
-  "service",
-  "budget",
-  "message",
-  "consent",
-];
+const fieldOrder: ContactField[] = ["name", "email", "phone", "company", "service", "message", "consent"];
 
 function validateField(field: ContactField, value: unknown): string | undefined {
   const schema = contactSchema.shape[field];
@@ -193,26 +182,18 @@ export function ContactForm({ className }: { className?: string }) {
           onBlur={() => blur("company")}
           error={errors.company}
         />
-        <SelectField
-          id="service"
-          label="Service interested in"
-          required
-          options={serviceOptions}
-          value={values.service}
-          onChange={(e) => set("service", e.target.value)}
-          onBlur={() => blur("service")}
-          error={errors.service}
-        />
-        <SelectField
-          id="budget"
-          label="Budget"
-          required
-          options={budgetOptions}
-          value={values.budget}
-          onChange={(e) => set("budget", e.target.value)}
-          onBlur={() => blur("budget")}
-          error={errors.budget}
-        />
+        <div className="sm:col-span-2">
+          <SelectField
+            id="service"
+            label="Service interested in"
+            required
+            options={serviceOptions}
+            value={values.service}
+            onChange={(e) => set("service", e.target.value)}
+            onBlur={() => blur("service")}
+            error={errors.service}
+          />
+        </div>
         <div className="sm:col-span-2">
           <TextAreaField
             id="message"

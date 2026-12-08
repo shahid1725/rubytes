@@ -14,30 +14,29 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rubytes.in").replace(/\/$/, ""),
   locale: "en_IN",
 
-  // Contact (PLACEHOLDERS)
-  city: "[City]",
-  region: "[State]",
+  // Contact
+  city: "Calicut",
+  region: "Kerala",
   country: "India",
   countryCode: "IN",
-  email: "hello@rubytes.in",
-  phone: "+91XXXXXXXXXX",
+  email: "rubytes.official@gmail.com",
+  phone: "+91 9995591725",
   /** Digits only, with country code, no "+" (used for wa.me links). */
-  whatsapp: "91XXXXXXXXXX",
+  whatsapp: "919995591725",
   whatsappMessage: "Hi Rubytes",
   address: {
-    street: "[Street address]",
-    locality: "[City]",
-    region: "[State]",
-    postalCode: "[PIN]",
+    street: "Hilite Business Park",
+    locality: "Calicut",
+    region: "Kerala",
+    /** Optional. Leave empty to hide. */
+    postalCode: "",
     country: "India",
   },
   /** Google Maps embed URL (Share → Embed a map → copy the src). Leave empty to show a placeholder. */
-  mapEmbedUrl: "",
-  hours: [
-    { days: "Mon – Fri", time: "10:00 – 19:00 IST" },
-    { days: "Saturday", time: "10:00 – 14:00 IST" },
-    { days: "Sunday", time: "Closed" },
-  ],
+  mapEmbedUrl: "https://www.google.com/maps?q=Hilite%20Business%20Park%2C%20Calicut&output=embed",
+  hours: [{ days: "Every day", time: "Open 24 hours" }],
+  /** Schema.org openingHours for structured data. Keep in step with `hours`. */
+  openingHours: "Mo-Su 00:00-23:59",
   replyPromise: "We reply within 1 business day.",
 
   socials: [
