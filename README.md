@@ -153,7 +153,7 @@ order: 1 # lower = earlier
 Optional longer story in Markdown. Use <Figure src="…" alt="…" caption="…" /> for inline images.
 ```
 
-4. Current work: two real in-house projects (`rubytes-website`, `rubytes-brand-identity`) and two studio concepts (`chantha-ai-shopping-assistant`, `calicut-by-night`). Concepts have `concept: true`, which adds a "Concept" tag on cards and uses "The problem / Our concept / Highlights" headings. Never present a concept as client work. As real client projects arrive, add them with `featured: true` and a low `order`, and retire concepts (delete the file and its `public/work/<slug>/` folder).
+4. Current work: three real Rubytes projects (`rubytes-website`, `lendvix`, `rubytes-brand-identity`) and two studio concepts (`chantha-ai-shopping-assistant`, `calicut-by-night`). Concepts have `concept: true`, which adds a "Concept" tag on cards and uses "The problem / Our concept / Highlights" headings. Work in progress uses `stage: "In development"`, which shows that text as the tag and a Status line, with "The problem / Our approach / Where it stands" headings. Update Lendvix's "Where it stands" as phases ship. Never present a concept as client work. As real client projects arrive, add them with `featured: true` and a low `order`, and retire concepts (delete the file and its `public/work/<slug>/` folder).
 5. `sample: true` is still supported for drafts: it adds a visible "Sample" banner, sets `noindex`, and leaves the page out of the sitemap.
 
 ---

@@ -48,6 +48,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     { label: "Client", value: work.client },
     { label: "Industry", value: work.industry },
     ...(work.year ? [{ label: "Year", value: work.year }] : []),
+    ...(work.stage ? [{ label: "Status", value: work.stage }] : []),
   ];
 
   return (
@@ -70,7 +71,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         lead={work.summary}
         className="pb-40 sm:pb-48"
       >
-        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-line-dark pt-8 sm:grid-cols-4">
+        <dl
+          className={
+            meta.length > 3
+              ? "mt-12 grid max-w-4xl grid-cols-2 gap-6 border-t border-line-dark pt-8 sm:grid-cols-3 lg:grid-cols-5"
+              : "mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-line-dark pt-8 sm:grid-cols-4"
+          }
+        >
           {meta.map((m) => (
             <div key={m.label}>
               <dt className="font-mono text-eyebrow tracking-eyebrow text-gold uppercase">{m.label}</dt>
@@ -118,7 +125,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
             <Eyebrow tone="light" index="01">
-              {work.concept ? "The problem" : "Challenge"}
+              {work.concept || work.stage ? "The problem" : "Challenge"}
             </Eyebrow>
             <p className="mt-5 font-display text-[1.5rem]/[1.35] font-medium tracking-tightish text-onyx">
               {work.challenge}
@@ -126,7 +133,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-6">
             <Eyebrow tone="light" index="02">
-              {work.concept ? "Our concept" : "Solution"}
+              {work.concept ? "Our concept" : work.stage ? "Our approach" : "Solution"}
             </Eyebrow>
             <p className="mt-5 text-lg/8 text-stone">{work.solution}</p>
           </Reveal>
@@ -134,7 +141,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
         {work.results.length > 0 && (
           <Reveal className="mt-20 rounded-card bg-onyx p-8 text-ivory sm:p-12">
-            <Eyebrow index="03">{work.concept ? "Highlights" : "Results"}</Eyebrow>
+            <Eyebrow index="03">
+              {work.concept ? "Highlights" : work.stage ? "Where it stands" : "Results"}
+            </Eyebrow>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {work.results.map((r, i) => (
                 <li

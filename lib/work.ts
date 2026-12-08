@@ -17,5 +17,6 @@ export function toCard(w: WorkEntry): WorkCardData {
     cover: { src: w.cover.src, alt: w.cover.alt },
     sample: w.sample,
     concept: w.concept,
+    stage: w.stage,
   };
 }

@@ -38,6 +38,8 @@ export interface WorkFrontmatter {
   sample?: boolean;
   /** Self-initiated concept (no client). Shows a "Concept" tag and concept wording. */
   concept?: boolean;
+  /** Work in progress, e.g. "In development". Shows as a tag and uses progress wording. */
+  stage?: string;
 }
 
 export interface WorkEntry extends WorkFrontmatter {

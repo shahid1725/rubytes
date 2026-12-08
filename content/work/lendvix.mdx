@@ -1,0 +1,55 @@
+---
+title: "Lendvix: one platform for every kind of rental business"
+client: "Rubytes (own product)"
+industry: "Rental businesses (SaaS)"
+category: "web"
+services: ["web-app-development"]
+result: "A rental management platform for vehicles, tools, furniture and more, now in development."
+summary: "Lendvix is our own software product: a single web app that runs the day-to-day of a rental business, from inventory and bookings to returns, payments and invoices, whatever the business rents out."
+cover:
+  src: "/work/lendvix/cover.webp"
+  alt: "Lendvix: one platform to run any rental business, with tags for vehicles, tools and equipment, furniture, electronics, event equipment, sports gear and construction machinery"
+gallery:
+  - src: "/work/lendvix/architecture.webp"
+    alt: "Lendvix architecture: industry extensions for vehicle, equipment and furniture rental sitting on one universal core of inventory, customers, bookings, rentals and returns, payments, invoices and reports"
+  - src: "/work/lendvix/availability.webp"
+    alt: "Booking rule diagram: 100 chairs with two confirmed bookings of 20 and 30, and a third booking for 60 that is refused because only 50 are free"
+challenge: "Rental businesses often run on spreadsheets, notebooks and chat messages, and the software that does exist is usually built for one industry. A car rental tool doesn't fit a furniture business, so a shop that rents out both ends up juggling two systems, or none."
+solution: "Lendvix is built as one universal rental engine with industry extensions on top. Every business shares the same core of inventory, customers, bookings, rentals, returns, payments, invoices and reports. A vehicle rental business also gets mileage, fuel and insurance tracking, while a tools business gets serial numbers, operating hours and safety inspections. The business type sets the starting experience but never limits it, so a business can add a new kind of rental later without opening a second account."
+results:
+  - "Accounts, organisations, roles and permissions: built and tested"
+  - "Each business's data kept strictly separate"
+  - "Next up: the web app, inventory, customers and bookings"
+year: "2026"
+featured: true
+order: 2
+stage: "In development"
+---
+
+## Why we're building it
+
+Rental is everywhere: cars, scaffolding, wedding furniture, cameras, generators, cricket gear. The work behind it is surprisingly similar. You need to know what you own, what's out, what's booked, who has it, when it's due back, what condition it came back in, and who still owes you money.
+
+Lendvix turns that shared work into one product, and adds the industry-specific details only where a business genuinely needs them.
+
+## How it's designed
+
+- **One core, many industries.** Inventory, customers, bookings, rentals, returns, payments, invoices and reports are built once and shared by every business.
+- **Industry extensions only where needed.** Vehicle, equipment and furniture rental each add their own details, such as mileage, operating hours or furniture sets, without copying the core.
+- **Two ways to track stock.** Count it, like 100 chairs or 50 tables, or track each item individually, like a car with its registration number or an excavator with its serial number.
+- **Bookings and rentals kept apart.** A booking is a promise; a rental is the handover. Keeping them separate makes partial returns, late returns and damage records straightforward.
+- **No double-booking.** Availability is worked out on the server from every overlapping booking, so two staff members booking the last items at the same moment can't both succeed.
+- **Teams and permissions.** Owners, admins, managers and staff each see and do only what their role allows, and each business's data is isolated from every other.
+
+## The technology
+
+Lendvix is a multi-tenant web application with a Django REST Framework backend, a PostgreSQL database, and a React and TypeScript front end. We're deliberately starting as a single, well-organised application rather than many small services, so it stays fast to build and easy to maintain.
+
+## Where it stands
+
+The foundation is done: sign-up and login, business workspaces, switching between businesses, team invitations, and owner, admin, manager and staff roles with detailed permissions, all covered by automated tests. Next comes the web app itself, followed by inventory, customers and the booking engine, then rentals and returns, payments and invoices.
+
+<Note>
+  Lendvix is in development. Run a rental business and want early access, or want to tell us what you need?
+  [Get in touch](/contact).
+</Note>
