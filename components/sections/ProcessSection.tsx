@@ -5,7 +5,7 @@ import { process as defaultProcess } from "@/content/home";
 import { ProcessSteps } from "./Process";
 
 export function ProcessSection({
-  index = "04",
+  index,
   eyebrow = defaultProcess.eyebrow,
   title = defaultProcess.title,
   lead = defaultProcess.lead,

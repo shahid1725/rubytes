@@ -1,4 +1,4 @@
-/** Tiny className joiner (avoids an extra dependency). */
-export function cn(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(" ");
+/** Tiny className joiner (avoids an extra dependency). Falsy values are ignored. */
+export function cn(...classes: unknown[]) {
+  return classes.filter((c): c is string => typeof c === "string" && c.length > 0).join(" ");
 }
