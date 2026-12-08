@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { services } from "@/content/services";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -57,13 +58,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <Header services={navServices} nav={[...siteConfig.nav]} />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppButton />
-        <MobileQuoteBar />
+        <MotionProvider>
+          <Header services={navServices} nav={[...siteConfig.nav]} />
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppButton />
+          <MobileQuoteBar />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -190,9 +190,11 @@ export function Header({ services, nav }: { services: NavService[]; nav: NavLink
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/contact#quote" className={buttonClasses({ className: "hidden sm:inline-flex" })}>
-              Get a quote
-            </Link>
+            <div className="hidden sm:block">
+              <Link href="/contact#quote" className={buttonClasses()}>
+                Get a quote
+              </Link>
+            </div>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
