@@ -33,8 +33,8 @@ const ROWS = [
 export async function renderOg({ eyebrow, title }: { eyebrow: string; title: string }) {
   // Sync reads keep these routes prerenderable at build time.
   const font = readFileSync(join(process.cwd(), "assets/fonts/SpaceGrotesk-Bold.ttf"));
-  const logo = readFileSync(join(process.cwd(), "public/brand/rubytes-logo-horizontal-dark.svg"));
-  const logoSrc = `data:image/svg+xml;base64,${logo.toString("base64")}`;
+  const logo = readFileSync(join(process.cwd(), "public/brand/rubytes-logo-horizontal-dark.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   const size = 26;
   const pitch = 33;
   const fontSize = title.length > 60 ? 56 : title.length > 36 ? 66 : 80;

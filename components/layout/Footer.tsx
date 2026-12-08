@@ -34,7 +34,7 @@ export async function Footer() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo variant="dark" />
+            <Logo variant="dark" layout="stacked" />
             <p className="mt-5 flex items-center gap-3 font-display text-h3 font-bold tracking-tightish">
               {siteConfig.tagline}
               <Sparkle glow />

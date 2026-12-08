@@ -71,7 +71,7 @@ export function MobileMenu({
     >
       <div className="flex h-18 shrink-0 items-center justify-between px-5 sm:px-8">
         <Link href="/" onClick={onClose} aria-label="Rubytes home" className="-m-1 rounded-btn p-1">
-          <Logo variant="dark" className="h-7" />
+          <Logo variant="dark" className="h-8" />
         </Link>
         <button
           ref={closeRef}

@@ -102,7 +102,7 @@ export default function AboutPage() {
               />
               <LogoMark
                 alt="The Rubytes mark: a ruby gem built from small squares, with one gold square lifting off"
-                className="relative size-1/2"
+                className="relative h-auto w-1/2"
               />
             </div>
           </Reveal>

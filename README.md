@@ -88,7 +88,7 @@ lib/
   site-config.ts         ← EDIT HERE: name, contacts, socials, hours, nav
   validation.ts          Contact form schema + budget options
   content.ts seo.ts jsonld.ts og.tsx email-templates.ts rate-limit.ts
-public/brand/            Logo files (currently PLACEHOLDERS)
+public/brand/            Official logo files and icons
 public/placeholders/     Sample images (replace)
 assets/fonts/            Space Grotesk Bold for OG images (OFL licence included)
 ```
@@ -191,16 +191,17 @@ Both sections are **hidden until you add real data**. Don't add invented quotes 
 
 ## 8. Logo and images
 
-Drop your logo kit into `public/brand/` with **exactly these names** (they replace the grey "LOGO" placeholders):
+The official logo kit lives in `public/brand/`. To update it, replace a file with one of **exactly the same name**:
 
-| File                                                  | Used for                                         |
-| ----------------------------------------------------- | ------------------------------------------------ |
-| `rubytes-logo-horizontal-light.svg`                   | Light backgrounds                                |
-| `rubytes-logo-horizontal-dark.svg`                    | Dark backgrounds (header, footer, social images) |
-| `rubytes-mark.svg`                                    | About page ("A gem built from bytes")            |
-| `favicon.ico`, `apple-touch-icon.png`, `icon-512.png` | Browser/app icons, structured-data logo          |
+| File                                                                  | Used for                                                      |
+| --------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `rubytes-logo-horizontal-dark.png` / `-light.png`                     | Header, mobile menu, social images (dark / light backgrounds) |
+| `rubytes-logo-stacked-dark.png` / `-light.png`                        | Footer (the original stacked lockup)                          |
+| `rubytes-mark-dark.png` / `-light.png`                                | About page ("A gem built from bytes")                         |
+| `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Browser/app icons, structured-data logo                       |
+| `rubytes-icon-ruby-1024.png`                                          | Spare: ruby-background app icon (not used by the site yet)    |
 
-The logo component sizes by height (32px), so any horizontal SVG works. The code never redraws the logo. The hero animation and the social-card gem are illustrations of the idea, not the logo.
+The stacked lockups and icons are the supplied files, trimmed. The horizontal lockup and the mark are cropped and resized from the supplied transparent stacked lockups (mark beside the wordmark, wordmark at 60% of the mark's height). No pixels are redrawn. If you have an official horizontal lockup, drop it in with the same name. If you replace one with a file of a different shape, update `width` and `height` in `components/ui/Logo.tsx`. The hero animation and the social-card gem are illustrations of the idea, not the logo.
 
 ---
 
@@ -253,7 +254,7 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 
 **Brand assets**
 
-- [ ] Logo files in `public/brand/` (6 files, see [section 8](#8-logo-and-images)). Placeholders are grey boxes that say "LOGO".
+- [x] Logo files in `public/brand/` (see [section 8](#8-logo-and-images)).
 
 **Contact details** (`lib/site-config.ts`)
 

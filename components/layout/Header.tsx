@@ -101,7 +101,7 @@ export function Header({ services, nav }: { services: NavService[]; nav: NavLink
       >
         <div className="mx-auto flex h-18 w-full max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
           <Link href="/" className="-m-1 shrink-0 rounded-btn p-1" aria-label="Rubytes home">
-            <Logo variant="dark" priority className="h-7 sm:h-8" />
+            <Logo variant="dark" priority className="h-8 sm:h-9" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
