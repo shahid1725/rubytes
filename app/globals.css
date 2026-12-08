@@ -109,11 +109,20 @@
     color: var(--color-white);
   }
 
-  /* Elegant, always-visible keyboard focus ring (Gold). */
+  /*
+   * Elegant, always-visible keyboard focus ring.
+   * Ruby on light backgrounds, Gold on dark, white on Ruby (all ≥ 3:1 against their background).
+   */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-ruby);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  :where(.bg-onyx, .bg-garnet, [data-tone="dark"], header, footer, [role="dialog"]) :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  :where(.bg-ruby) :focus-visible {
+    outline-color: var(--color-white);
   }
 
   @media (prefers-reduced-motion: reduce) {

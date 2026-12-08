@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
-/** Sticky bottom "Get a quote" bar on mobile/tablet. Hidden on the contact page. */
+/** Sticky bottom "Get a quote" bar on phones (the header button takes over from 640px). Hidden on the contact page. */
 export function MobileQuoteBar() {
   const pathname = usePathname();
   if (pathname === "/contact") return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line-dark bg-onyx/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line-dark bg-onyx/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
       <div className="mx-auto flex max-w-xl items-center gap-3">
         <p className="hidden min-w-0 flex-1 truncate text-sm text-mist min-[420px]:block">
           {siteConfig.replyPromise}

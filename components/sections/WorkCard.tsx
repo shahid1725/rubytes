@@ -25,12 +25,15 @@ export function WorkCard({
   tone = "dark",
   sizes = "(min-width: 1024px) 50vw, 100vw",
   aspect = "aspect-[16/10]",
+  headingLevel = "h3",
 }: {
   work: WorkCardData;
   tone?: "dark" | "light";
   sizes?: string;
   aspect?: string;
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   const mediaRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
 
@@ -81,7 +84,7 @@ export function WorkCard({
           >
             {work.categoryLabel} · {work.client}
           </p>
-          <h3 className="mt-2 text-h3 sm:text-[1.5rem]">{work.title}</h3>
+          <Heading className="mt-2 text-h3 sm:text-[1.5rem]">{work.title}</Heading>
           <p className={cn("mt-1.5", tone === "dark" ? "text-mist" : "text-stone")}>{work.result}</p>
         </div>
         <span

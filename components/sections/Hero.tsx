@@ -59,7 +59,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[420px] sm:max-w-[480px] lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto -mt-4 w-full max-w-[300px] sm:max-w-[360px] lg:col-span-5 lg:mt-0 lg:max-w-none">
           <ByteGem className="w-full" />
         </div>
       </Container>

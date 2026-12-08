@@ -71,7 +71,7 @@ export function TextField({
       />
       <label htmlFor={id} className={floatingLabel}>
         {label}
-        {optional && <span className="text-stone/80"> (optional)</span>}
+        {optional && <span className="text-stone"> (optional)</span>}
       </label>
     </FieldShell>
   );
@@ -98,7 +98,7 @@ export function TextAreaField({
       />
       <label htmlFor={id} className={floatingLabel}>
         {label}
-        {optional && <span className="text-stone/80"> (optional)</span>}
+        {optional && <span className="text-stone"> (optional)</span>}
       </label>
     </FieldShell>
   );

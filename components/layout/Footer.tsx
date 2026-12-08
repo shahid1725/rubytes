@@ -26,7 +26,7 @@ export async function Footer() {
   const year = await getYear();
 
   return (
-    <footer className="relative isolate overflow-hidden bg-onyx pt-20 pb-28 text-ivory sm:pt-24 lg:pb-12">
+    <footer className="relative isolate overflow-hidden bg-onyx pt-20 pb-28 text-ivory sm:pt-24 sm:pb-12">
       <div
         aria-hidden="true"
         className="byte-pattern pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_70%)] opacity-60"

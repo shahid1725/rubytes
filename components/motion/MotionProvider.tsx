@@ -1,11 +1,13 @@
 "use client";
 
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 
-/** Loads only the DOM animation features and respects the user's reduced-motion setting. */
+const loadFeatures = () => import("./features").then((mod) => mod.default);
+
+/** Lazy-loads the DOM animation features and respects the user's reduced-motion setting. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LazyMotion>
   );

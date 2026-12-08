@@ -112,6 +112,9 @@ export function Header({ services, nav }: { services: NavService[]; nav: NavLink
                   className="relative"
                   onPointerEnter={openOnHover}
                   onPointerLeave={closeOnLeave}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
+                  }}
                 >
                   <button
                     ref={servicesButtonRef}

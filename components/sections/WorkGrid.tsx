@@ -58,7 +58,7 @@ export function WorkGrid({
         <ul className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2">
           {visible.map((w) => (
             <li key={w.slug} className="animate-page-in">
-              <WorkCard work={w} tone="light" sizes="(min-width: 768px) 50vw, 100vw" />
+              <WorkCard work={w} tone="light" headingLevel="h2" sizes="(min-width: 768px) 50vw, 100vw" />
             </li>
           ))}
         </ul>
