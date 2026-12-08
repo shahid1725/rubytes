@@ -76,7 +76,7 @@ export async function POST(request: Request) {
       502,
     );
   }
-  return json({ ok: true });
+  return json({ ok: true, emailed });
 }
 
 /** Appends a row to the Google Sheet via its Apps Script web app (docs/google-sheet-apps-script.gs). */

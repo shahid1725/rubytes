@@ -50,6 +50,7 @@ export function ContactForm({ className }: { className?: string }) {
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [emailed, setEmailed] = useState(false);
   const startedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -98,6 +99,7 @@ export function ContactForm({ className }: { className?: string }) {
       });
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
+        emailed?: boolean;
         error?: string;
         fieldErrors?: Errors;
       };
@@ -107,6 +109,7 @@ export function ContactForm({ className }: { className?: string }) {
         setStatus("error");
         return;
       }
+      setEmailed(Boolean(data.emailed));
       setStatus("success");
     } catch {
       setServerMessage("We couldn't reach the server. Check your connection and try again.");
@@ -117,6 +120,7 @@ export function ContactForm({ className }: { className?: string }) {
   if (status === "success") {
     return (
       <SuccessState
+        emailed={emailed}
         className={className}
         onReset={() => {
           setValues(initial);
@@ -299,7 +303,15 @@ export function ContactForm({ className }: { className?: string }) {
   );
 }
 
-function SuccessState({ onReset, className }: { onReset: () => void; className?: string }) {
+function SuccessState({
+  emailed,
+  onReset,
+  className,
+}: {
+  emailed: boolean;
+  onReset: () => void;
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => ref.current?.focus(), []);
@@ -360,7 +372,8 @@ function SuccessState({ onReset, className }: { onReset: () => void; className?:
         <Check aria-hidden="true" className="size-6 text-ruby" /> Thanks!
       </h3>
       <p className="mt-3 max-w-sm text-lg/7 text-stone">
-        We&apos;ll reply within 1 business day. A confirmation is on its way to your inbox.
+        We&apos;ll reply within 1 business day.
+        {emailed && " A confirmation is on its way to your inbox."}
       </p>
       <button
         type="button"
