@@ -49,15 +49,15 @@ The site works without any env vars. Only the contact form needs settings: Googl
 
 ## 2. Environment variables
 
-| Variable                   | Required             | What it does                                                                                                  |
-| -------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `GOOGLE_SHEET_WEBHOOK_URL` | For the contact form | Apps Script web app URL (ends in `/exec`). Each enquiry becomes a row in your Sheet.                          |
-| `GOOGLE_SHEET_SECRET`      | With the Sheet URL   | The same random phrase you set as `SECRET` in the Apps Script.                                                |
-| `RESEND_API_KEY`           | For the contact form | API key from [resend.com](https://resend.com) → API Keys.                                                     |
-| `CONTACT_TO_EMAIL`         | For the contact form | Where enquiries are delivered, e.g. `rubytes.official@gmail.com`. Comma-separate for several addresses.       |
-| `CONTACT_FROM_EMAIL`       | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <noreply@rubytes.in>`. Not a Gmail address.             |
-| `NEXT_PUBLIC_SITE_URL`     | Recommended          | Public URL without trailing slash, e.g. `https://rubytes.in`. Used for canonical URLs, sitemap and OG images. |
-| `NEXT_PUBLIC_GA_ID`        | Optional             | Google Analytics 4 measurement ID (`G-XXXXXXX`). GA only loads when this is set.                              |
+| Variable                   | Required             | What it does                                                                                                      |
+| -------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `GOOGLE_SHEET_WEBHOOK_URL` | For the contact form | Apps Script web app URL (ends in `/exec`). Each enquiry becomes a row in your Sheet.                              |
+| `GOOGLE_SHEET_SECRET`      | With the Sheet URL   | The same random phrase you set as `SECRET` in the Apps Script.                                                    |
+| `RESEND_API_KEY`           | For the contact form | API key from [resend.com](https://resend.com) → API Keys.                                                         |
+| `CONTACT_TO_EMAIL`         | For the contact form | Where enquiries are delivered, e.g. `rubytes.official@gmail.com`. Comma-separate for several addresses.           |
+| `CONTACT_FROM_EMAIL`       | For the contact form | Sender, on a domain verified in Resend, e.g. `Rubytes <noreply@rubytes.in>`. Not a Gmail address.                 |
+| `NEXT_PUBLIC_SITE_URL`     | Recommended          | Public URL without trailing slash, e.g. `https://www.rubytes.in`. Used for canonical URLs, sitemap and OG images. |
+| `NEXT_PUBLIC_GA_ID`        | Optional             | Google Analytics 4 measurement ID (`G-XXXXXXX`). GA only loads when this is set.                                  |
 
 Secrets live only in `.env.local` (git-ignored) and in Vercel's environment settings. Never commit them.
 
@@ -216,7 +216,7 @@ The stacked lockups and icons are the supplied files, trimmed. The horizontal lo
    git push -u origin main
    ```
 2. **Import into Vercel.** Go to [vercel.com/new](https://vercel.com/new) → _Import Git Repository_ → choose `rubytes-web`. Vercel detects Next.js and pnpm automatically. Leave the build settings at their defaults.
-3. **Add environment variables** before the first deploy: _Environment Variables_ → add every variable from [section 2](#2-environment-variables) for **Production** (and **Preview** if you want the form to work on preview links). Set `NEXT_PUBLIC_SITE_URL=https://rubytes.in`.
+3. **Add environment variables** before the first deploy: _Environment Variables_ → add every variable from [section 2](#2-environment-variables) for **Production** (and **Preview** if you want the form to work on preview links). Set `NEXT_PUBLIC_SITE_URL=https://www.rubytes.in`.
 4. Click **Deploy**. Every push to `main` now redeploys automatically, and pull requests get preview URLs.
 5. **Enable Analytics:** in the Vercel project → _Analytics_ tab → _Enable_. The site already includes the script; it only loads on Vercel.
 
@@ -226,7 +226,7 @@ To change env vars later: _Project → Settings → Environment Variables_, edit
 
 ## 10. Connecting rubytes.in
 
-1. In Vercel: _Project → Settings → Domains_ → add `rubytes.in` and `www.rubytes.in`. Choose to **redirect `www` → `rubytes.in`** (or the other way round; just be consistent with `NEXT_PUBLIC_SITE_URL`).
+1. In Vercel: _Project → Settings → Domains_ → add `rubytes.in` and `www.rubytes.in`. Make **`www.rubytes.in` the primary domain** and redirect `rubytes.in` → `www.rubytes.in`, to match `NEXT_PUBLIC_SITE_URL`.
 2. At your domain registrar (GoDaddy, Hostinger, BigRock, Namecheap…), open **DNS management** and add the records Vercel shows. They're usually:
 
    | Type    | Name / Host | Value                  |
@@ -286,10 +286,10 @@ If you later edit the script, use **Deploy → Manage deployments → Edit → V
 
 - [x] `city`, `region`, `address`: Hilite Business Park, Calicut, Kerala (add `postalCode` if you want it shown)
 - [x] `email`: rubytes.official@gmail.com
-- [x] `phone` and `whatsapp`: +91 9995591725
+- [x] `phone` and `whatsapp`: +91 8606591725
+- [x] `socials`: Instagram, LinkedIn, Facebook
 - [x] `hours`: open 24 hours, every day
 - [x] `mapEmbedUrl`: Google Maps search for Hilite Business Park, Calicut. For an exact pin, use Share → _Embed a map_ on your Google Business listing.
-- [ ] `socials`: replace each `[handle]`; remove any network you don't use
 
 **Content**
 
@@ -312,7 +312,7 @@ If you later edit the script, use **Deploy → Manage deployments → Edit → V
 - [ ] Resend domain verified; live form test sends both emails
 - [ ] Domain connected with HTTPS; `www` redirect chosen
 - [ ] Vercel Analytics enabled; if using GA4, add a cookie notice if your lawyer advises one
-- [ ] Submit `https://rubytes.in/sitemap.xml` in Google Search Console
+- [ ] Submit `https://www.rubytes.in/sitemap.xml` in Google Search Console
 - [ ] Check social previews with LinkedIn Post Inspector and an X/WhatsApp share once the real logo is in
 
 ---

@@ -3,7 +3,7 @@
  * Values in [square brackets] are PLACEHOLDERS: replace them before launch.
  */
 
-export type SocialKey = "instagram" | "linkedin" | "x" | "youtube";
+export type SocialKey = "instagram" | "linkedin" | "facebook";
 
 export const siteConfig = {
   name: "Rubytes",
@@ -11,7 +11,7 @@ export const siteConfig = {
   tagline: "Where every byte shines",
   description:
     "Rubytes is a digital studio for AI, web & apps, branding, digital marketing and media, crafted under one roof for brands that want to stand out.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rubytes.in").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.rubytes.in").replace(/\/$/, ""),
   locale: "en_IN",
 
   // Contact
@@ -20,9 +20,9 @@ export const siteConfig = {
   country: "India",
   countryCode: "IN",
   email: "rubytes.official@gmail.com",
-  phone: "+91 9995591725",
+  phone: "+91 8606591725",
   /** Digits only, with country code, no "+" (used for wa.me links). */
-  whatsapp: "919995591725",
+  whatsapp: "918606591725",
   whatsappMessage: "Hi Rubytes",
   address: {
     street: "Hilite Business Park",
@@ -40,10 +40,9 @@ export const siteConfig = {
   replyPromise: "We reply within 1 business day.",
 
   socials: [
-    { key: "instagram", label: "Instagram", href: "https://instagram.com/[handle]" },
-    { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/[handle]" },
-    { key: "x", label: "X", href: "https://x.com/[handle]" },
-    { key: "youtube", label: "YouTube", href: "https://youtube.com/@[handle]" },
+    { key: "instagram", label: "Instagram", href: "https://www.instagram.com/rubytes.in/" },
+    { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/rubytes/" },
+    { key: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597275575189" },
   ] satisfies { key: SocialKey; label: string; href: string }[],
 
   nav: [
